@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenEd - Powered by K2think</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #fafafa;
+            color: #1a1a1a;
+            min-height: 100vh;
+        }
+
+        .header {
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #1a1a1a;
+            background: white;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: -1px;
+        }
+
+        .powered {
+            font-size: 9px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .stat-icon {
+            font-size: 18px;
+        }
+
+        .stat-value {
+            font-weight: bold;
+            color: #ff6600;
+            font-size: 16px;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 16px;
+            border: 2px solid #1a1a1a;
+            background: #fff5f0;
+        }
+
+        .profile-avatar {
+            width: 32px;
+            height: 32px;
+            background: #ff6600;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .profile-name {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 48px 32px;
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 40px;
+        }
+
+        .container.fullscreen {
+            grid-template-columns: 1fr;
+            max-width: 1200px;
+        }
+
+        .main-content {
+            min-width: 0;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .sidebar.hidden {
+            display: none;
+        }
+
+        .sidebar-card {
+            background: white;
+            border: 2px solid #1a1a1a;
+            padding: 20px;
+        }
+
+        .sidebar-title {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            border: 1px solid #ddd;
+            background: #fafafa;
+        }
+
+        .calendar-day.active {
+            background: #ff6600;
+            color: white;
+            border-color: #ff6600;
+            font-weight: bold;
+        }
+
+        .calendar-day.today {
+            border: 2px solid #ff6600;
+            font-weight: bold;
+        }
+
+        .todo-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .todo-item {
+            padding: 12px;
+            border: 1px solid #ddd;
+            display: flex;
+            gap: 10px;
+            align-items: start;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .todo-checkbox {
+            width: 16px;
+            height: 16px;
+            border: 2px solid #1a1a1a;
+            flex-shrink: 0;
+            margin-top: 2px;
+            cursor: pointer;
+        }
+
+        .todo-checkbox.checked {
+            background: #ff6600;
+            position: relative;
+        }
+
+        .todo-checkbox.checked:after {
+            content: "✓";
+            position: absolute;
+            color: white;
+            font-size: 12px;
+            top: -2px;
+            left: 2px;
+        }
+
+        .todo-text {
+            flex: 1;
+        }
+
+        .todo-text.completed {
+            text-decoration: line-through;
+            color: #999;
+        }
+
+        .leaderboard {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border: 1px solid #ddd;
+        }
+
+        .leaderboard-rank {
+            font-weight: bold;
+            font-size: 16px;
+            color: #ff6600;
+            width: 24px;
+        }
+
+        .leaderboard-name {
+            flex: 1;
+            font-size: 14px;
+        }
+
+        .leaderboard-xp {
+            font-weight: bold;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .leaderboard-item.first {
+            background: #fff9f0;
+            border-color: #ff6600;
+        }
+
+        .leaderboard-item.current {
+            background: #f0f8ff;
+            border-color: #1a1a1a;
+        }
+
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .add-card {
+            background: white;
+            border: 3px dashed #ff6600;
+            padding: 24px;
+            cursor: pointer;
+            transition: all 0.2s;
+            min-height: 240px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .add-card:hover {
+            background: #fff5f0;
+            border-color: #ff7700;
+        }
+
+        .add-icon {
+            font-size: 64px;
+        }
+
+        .add-text {
+            font-size: 20px;
+            font-weight: bold;
+            color: #ff6600;
+        }
+
+        .subject-card {
+            background: white;
+            border: 2px solid #1a1a1a;
+            padding: 24px;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 8px 8px 0 #ff6600;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 16px;
+        }
+
+        .subject-icon {
+            font-size: 56px;
+        }
+
+        .card-menu {
+            font-size: 20px;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .subject-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .subject-meta {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .progress-section {
+            margin-top: 16px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            margin-bottom: 8px;
+            color: #666;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #f0f0f0;
+            border: 2px solid #1a1a1a;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #ff6600;
+            transition: width 0.3s;
+        }
+
+        .achievement-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: #ffd700;
+            border: 2px solid #1a1a1a;
+            padding: 4px 12px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .study-mode {
+            display: none;
+        }
+
+        .study-mode.active {
+            display: block;
+        }
+
+        .study-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+            background: white;
+            padding: 24px;
+            border: 2px solid #1a1a1a;
+        }
+
+        .back-btn {
+            background: white;
+            border: 2px solid #1a1a1a;
+            padding: 12px 24px;
+            font-family: 'Courier New', monospace;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            background: #f5f5f5;
+        }
+
+        .progress-info {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .topic-card {
+            background: white;
+            border: 2px solid #1a1a1a;
+            padding: 40px;
+            margin-bottom: 24px;
+        }
+
+        .topic-title {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .topic-content {
+            font-size: 17px;
+            line-height: 1.9;
+            margin-bottom: 32px;
+        }
+
+        .key-points {
+            background: #fff5f0;
+            border-left: 4px solid #ff6600;
+            padding: 20px;
+            margin: 24px 0;
+        }
+
+        .key-points-title {
+            font-weight: bold;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        .key-points ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .key-points li {
+            padding: 8px 0;
+            padding-left: 24px;
+            position: relative;
+        }
+
+        .key-points li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #ff6600;
+            font-weight: bold;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .action-btn {
+            padding: 16px 32px;
+            border: 2px solid #1a1a1a;
+            font-family: 'Courier New', monospace;
+            cursor: pointer;
+            background: white;
+            font-size: 15px;
+            font-weight: bold;
+            flex: 1;
+        }
+
+        .action-btn:hover {
+            background: #f5f5f5;
+        }
+
+        .action-btn.primary {
+            background: #ff6600;
+            color: white;
+        }
+
+        .action-btn.primary:hover {
+            background: #ff7700;
+        }
+
+        .xp-gain {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #ff6600;
+            color: white;
+            padding: 40px 60px;
+            border: 4px solid #1a1a1a;
+            font-size: 36px;
+            font-weight: bold;
+            display: none;
+            z-index: 1000;
+        }
+
+        .xp-gain.show {
+            display: block;
+            animation: popup 0.6s;
+        }
+
+        @keyframes popup {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+            50% { transform: translate(-50%, -50%) scale(1.1); }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border: 3px solid #1a1a1a;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 24px;
+        }
+
+        .modal-input {
+            width: 100%;
+            padding: 16px;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            border: 2px solid #1a1a1a;
+            margin-bottom: 24px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 16px;
+            font-family: 'Courier New', monospace;
+            font-size: 15px;
+            font-weight: bold;
+            border: 2px solid #1a1a1a;
+            cursor: pointer;
+            background: white;
+        }
+
+        .modal-btn.primary {
+            background: #ff6600;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo-section">
+            <div class="logo">OpenEd <span class="powered">by k2think</span></div>
+        </div>
+        <div class="header-right">
+            <div class="stats">
+                <div class="stat">
+                    <span class="stat-icon">🔥</span>
+                    <span class="stat-value" id="streak">12</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-icon">⚡</span>
+                    <span class="stat-value" id="xp">2,840</span>
+                </div>
+            </div>
+            <div class="profile">
+                <div class="profile-avatar">H</div>
+                <div class="profile-name">Hanoan</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="container">
+        <div class="main-content" id="homeView">
+            <div class="subjects-grid">
+                <div class="add-card" onclick="showAddModal()">
+                    <div class="add-icon">➕</div>
+                    <div class="add-text">Add New Subject</div>
+                </div>
+
+                <div class="subject-card" onclick="startLearning('Quantum Mechanics', '⚛️')">
+                    <div class="achievement-badge">95% 🌟</div>
+                    <div class="card-header">
+                        <div class="subject-icon">⚛️</div>
+                        <div class="card-menu">⋮</div>
+                    </div>
+                    <div class="subject-title">Quantum Mechanics</div>
+                    <div class="subject-meta">
+                        <div class="meta-item">📚 18 topics</div>
+                        <div class="meta-item">⏱️ 2.5 hrs</div>
+                        <div class="meta-item">🎯 Advanced</div>
+                    </div>
+                    <div class="progress-section">
+                        <div class="progress-label">
+                            <span>17/18 completed</span>
+                            <span>+850 XP</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 95%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subject-card" onclick="startLearning('Neural Networks', '🧠')">
+                    <div class="card-header">
+                        <div class="subject-icon">🧠</div>
+                        <div class="card-menu">⋮</div>
+                    </div>
+                    <div class="subject-title">Neural Networks</div>
+                    <div class="subject-meta">
+                        <div class="meta-item">📚 24 topics</div>
+                        <div class="meta-item">⏱️ 3 hrs</div>
+                        <div class="meta-item">🎯 Expert</div>
+                    </div>
+                    <div class="progress-section">
+                        <div class="progress-label">
+                            <span>9/24 completed</span>
+                            <span>+450 XP</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 38%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subject-card" onclick="startLearning('Organic Chemistry', '🧪')">
+                    <div class="card-header">
+                        <div class="subject-icon">🧪</div>
+                        <div class="card-menu">⋮</div>
+                    </div>
+                    <div class="subject-title">Organic Chemistry</div>
+                    <div class="subject-meta">
+                        <div class="meta-item">📚 20 topics</div>
+                        <div class="meta-item">⏱️ 2.8 hrs</div>
+                        <div class="meta-item">🎯 Advanced</div>
+                    </div>
+                    <div class="progress-section">
+                        <div class="progress-label">
+                            <span>16/20 completed</span>
+                            <span>+640 XP</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 80%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subject-card" onclick="startLearning('Cryptography', '🔐')">
+                    <div class="card-header">
+                        <div class="subject-icon">🔐</div>
+                        <div class="card-menu">⋮</div>
+                    </div>
+                    <div class="subject-title">Cryptography</div>
+                    <div class="subject-meta">
+                        <div class="meta-item">📚 15 topics</div>
+                        <div class="meta-item">⏱️ 2 hrs</div>
+                        <div class="meta-item">🎯 Intermediate</div>
+                    </div>
+                    <div class="progress-section">
+                        <div class="progress-label">
+                            <span>3/15 completed</span>
+                            <span>+150 XP</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 20%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subject-card" onclick="startLearning('Astrophysics', '🌌')">
+                    <div class="card-header">
+                        <div class="subject-icon">🌌</div>
+                        <div class="card-menu">⋮</div>
+                    </div>
+                    <div class="subject-title">Astrophysics</div>
+                    <div class="subject-meta">
+                        <div class="meta-item">📚 22 topics</div>
+                        <div class="meta-item">⏱️ 3.5 hrs</div>
+                        <div class="meta-item">🎯 Advanced</div>
+                    </div>
+                    <div class="progress-section">
+                        <div class="progress-label">
+                            <span>11/22 completed</span>
+                            <span>+550 XP</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 50%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subject-card" onclick="startLearning('Game Theory', '🎲')">
+                    <div class="achievement-badge">NEW 🎉</div>
+                    <div class="card-header">
+                        <div class="subject-icon">🎲</div>
+                        <div class="card-menu">⋮</div>
+                    </div>
+                    <div class="subject-title">Game Theory</div>
+                    <div class="subject-meta">
+                        <div class="meta-item">📚 12 topics</div>
+                        <div class="meta-item">⏱️ 1.5 hrs</div>
+                        <div class="meta-item">🎯 Intermediate</div>
+                    </div>
+                    <div class="progress-section">
+                        <div class="progress-label">
+                            <span>0/12 completed</span>
+                            <span>+600 XP</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subject-card" onclick="startLearning('Linear Algebra', '📊')">
+                    <div class="card-header">
+                        <div class="subject-icon">📊</div>
+                        <div class="card-menu">⋮</div>
+                    </div>
+                    <div class="subject-title">Linear Algebra</div>
+                    <div class="subject-meta">
+                        <div class="meta-item">📚 16 topics</div>
+                        <div class="meta-item">⏱️ 2.2 hrs</div>
+                        <div class="meta-item">🎯 Advanced</div>
+                    </div>
+                    <div class="progress-section">
+                        <div class="progress-label">
+                            <span>8/16 completed</span>
+                            <span>+400 XP</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 50%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subject-card" onclick="startLearning('Molecular Biology', '🧬')">
+                    <div class="card-header">
+                        <div class="subject-icon">🧬</div>
+                        <div class="card-menu">⋮</div>
+                    </div>
+                    <div class="subject-title">Molecular Biology</div>
+                    <div class="subject-meta">
+                        <div class="meta-item">📚 19 topics</div>
+                        <div class="meta-item">⏱️ 2.7 hrs</div>
+                        <div class="meta-item">🎯 Advanced</div>
+                    </div>
+                    <div class="progress-section">
+                        <div class="progress-label">
+                            <span>5/19 completed</span>
+                            <span>+250 XP</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 26%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="study-mode" id="studyMode">
+            <div class="study-header">
+                <button class="back-btn" onclick="goBack()">← Back</button>
+                <div class="progress-info">Topic 1 of 18 • 5 min read</div>
+            </div>
+            
+            <div class="topic-card">
+                <div class="topic-title">
+                    <span id="topicIcon">⚛️</span>
+                    <span id="topicTitle">Wave-Particle Duality</span>
+                </div>
+                <div class="topic-content" id="topicContent">
+                    Wave-particle duality is one of the fundamental concepts in quantum mechanics. It describes how every particle or quantum entity may be described as either a particle or a wave.
+                    <br><br>
+                    The concept emerged from observations that light behaves like a wave in some experiments but like particles (photons) in others. This duality extends to all quantum objects, including electrons.
+                </div>
+
+                <div class="key-points">
+                    <div class="key-points-title">🎯 Key Takeaways</div>
+                    <ul>
+                        <li>All quantum objects exhibit both wave and particle properties</li>
+                        <li>The double-slit experiment demonstrates this phenomenon</li>
+                        <li>Measurement collapses the wave function</li>
+                        <li>This principle is fundamental to quantum computing</li>
+                    </ul>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="action-btn" onclick="showQuiz()">📝 Take Quiz</button>
+                    <button class="action-btn primary" onclick="completeLesson()">Got it! +50 XP →</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-card">
+                <div class="sidebar-title">📅 ACTIVITY</div>
+                <div class="calendar-grid">
+                    <div class="calendar-day active">M</div>
+                    <div class="calendar-day active">T</div>
+                    <div class="calendar-day active">W</div>
+                    <div class="calendar-day active">T</div>
+                    <div class="calendar-day active">F</div>
+                    <div class="calendar-day">S</div>
+                    <div class="calendar-day">S</div>
+                    <div class="calendar-day active">5</div>
+                    <div class="calendar-day active">6</div>
+                    <div class="calendar-day active">7</div>
+                    <div class="calendar-day active">8</div>
+                    <div class="calendar-day active">9</div>
+                    <div class="calendar-day active">10</div>
+                    <div class="calendar-day active">11</div>
+                    <div class="calendar-day active">12</div>
+                    <div class="calendar-day active">13</div>
+                    <div class="calendar-day active">14</div>
+                    <div class="calendar-day active">15</div>
+                    <div class="calendar-day active">16</div>
+                    <div class="calendar-day active">17</div>
+                    <div class="calendar-day active">18</div>
+                    <div class="calendar-day today">19</div>
+                    <div class="calendar-day">20</div>
+                    <div class="calendar-day">21</div>
+                    <div class="calendar-day">22</div>
+                    <div class="calendar-day">23</div>
+                    <div class="calendar-day">24</div>
+                    <div class="calendar-day">25</div>
+                    <div class="calendar-day">26</div>
+                </div>
+            </div>
+
+            <div class="sidebar-card">
+                <div class="sidebar-title">✓ TODO</div>
+                <div class="todo-list">
+                    <div class="todo-item">
+                        <div class="todo-checkbox checked" onclick="toggleTodo(this)"></div>
+                        <div class="todo-text completed">Complete Quantum chapter</div>
+                    </div>
+                    <div class="todo-item">
+                        <div class="todo-checkbox" onclick="toggleTodo(this)"></div>
+                        <div class="todo-text">Review Neural Networks</div>
+                    </div>
+                    <div class="todo-item">
+                        <div class="todo-checkbox" onclick="toggleTodo(this)"></div>
+                        <div class="todo-text">Practice Cryptography quiz</div>
+                    </div>
+                    <div class="todo-item">
+                        <div class="todo-checkbox" onclick="toggleTodo(this)"></div>
+                        <div class="todo-text">Start Astrophysics module</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-card">
+                <div class="sidebar-title">🏆 LEADERBOARD</div>
+                <div class="leaderboard">
+                    <div class="leaderboard-item first">
+                        <div class="leaderboard-rank">#1</div>
+                        <div class="leaderboard-name">Om</div>
+                        <div class="leaderboard-xp">3,240 XP</div>
+                    </div>
+                    <div class="leaderboard-item">
+                        <div class="leaderboard-rank">#2</div>
+                        <div class="leaderboard-name">Durva</div>
+                        <div class="leaderboard-xp">2,890 XP</div>
+                    </div>
+                    <div class="leaderboard-item current">
+                        <div class="leaderboard-rank">#3</div>
+                        <div class="leaderboard-name">Hanoan</div>
+                        <div class="leaderboard-xp">2,840 XP</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="xp-gain" id="xpGain">
+        +50 XP ⚡
+    </div>
+
+    <div class="modal" id="addModal">
+        <div class="modal-content">
+            <div class="modal-title">➕ Add New Subject</div>
+            <input type="text" class="modal-input" placeholder="Enter subject name..." id="subjectInput">
+            <div class="modal-buttons">
+                <button class="modal-btn" onclick="hideAddModal()">Cancel</button>
+                <button class="modal-btn primary" onclick="addSubject()">Add Subject</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentXP = 2840;
+        let currentStreak = 12;
+
+        function toggleTodo(checkbox) {
+            checkbox.classList.toggle('checked');
+            const text = checkbox.nextElementSibling;
+            text.classList.toggle('completed');
+            
+            if (checkbox.classList.contains('checked')) {
+                currentXP += 10;
+                document.getElementById('xp').textContent = currentXP.toLocaleString();
+                showXPGain('+10 XP ✓');
+            }
+        }
+
+        function showAddModal() {
+            document.getElementById('addModal').classList.add('show');
+            document.getElementById('subjectInput').focus();
+        }
+
+        function hideAddModal() {
+            document.getElementById('addModal').classList.remove('show');
+            document.getElementById('subjectInput').value = '';
+        }
+
+        function addSubject() {
+            const input = document.getElementById('subjectInput').value;
+            if (input.trim()) {
+                alert('Subject "' + input + '" added! 🎉 +25 XP');
+                currentXP += 25;
+                document.getElementById('xp').textContent = currentXP.toLocaleString();
+                hideAddModal();
+            }
+        }
+
+        function startLearning(subject, icon) {
+            document.getElementById('homeView').style.display = 'none';
+            document.getElementById('sidebar').classList.add('hidden');
+            document.getElementById('studyMode').classList.add('active');
+            document.getElementById('container').classList.add('fullscreen');
+            document.getElementById('topicIcon').textContent = icon;
+            document.getElementById('topicTitle').textContent = 'Introduction to ' + subject;
+        }
+
+        function goBack() {
+            document.getElementById('homeView').style.display = 'block';
+            document.getElementById('sidebar').classList.remove('hidden');
+            document.getElementById('studyMode').classList.remove('active');
+            document.getElementById('container').classList.remove('fullscreen');
+        }
+
+        function completeLesson() {
+            currentXP += 50;
+            document.getElementById('xp').textContent = currentXP.toLocaleString();
+            
+            showXPGain('+50 XP ⚡');
+
+            currentStreak++;
+            document.getElementById('streak').textContent = currentStreak;
+
+            setTimeout(() => {
+                goBack();
+            }, 1500);
+        }
+
+        function showXPGain(text) {
+            const xpGain = document.getElementById('xpGain');
+            xpGain.textContent = text;
+            xpGain.classList.add('show');
+            setTimeout(() => {
+                xpGain.classList.remove('show');
+            }, 1200);
+        }
+
+        function showQuiz() {
+            alert('📝 Quiz mode coming soon! Test your knowledge and earn bonus XP! 🎯');
+        }
+
+        document.getElementById('subjectInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                addSubject();
+            }
+        });
+
+        document.getElementById('addModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                hideAddModal();
+            }
+        });
+    </script>
+</body>
+</html>
